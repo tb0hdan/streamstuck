@@ -1,0 +1,47 @@
+{
+  "log_level": "info",
+  "log_format": "text",
+  "webhook_url": "",
+
+  "monitor": {
+    "user_agent": "streamstuck/1.0",
+    "connect_timeout": "10s",
+    "response_header_timeout": "15s",
+    "idle_timeout": "30s",
+    "read_buffer_bytes": 32768,
+    "reconnect_min": "2s",
+    "reconnect_max": "2m",
+    "max_redirects": 5
+  },
+
+  "stall": {
+    "enabled": true,
+    "min_bytes_per_sec": 1024,
+    "rate_factor": 0.5,
+    "window": "30s",
+    "stall_after": "60s",
+    "interval": "1s",
+    "warmup": "15s"
+  },
+
+  "silence": {
+    "enabled": true,
+    "ffmpeg_path": "ffmpeg",
+    "threshold_db": -50,
+    "min_duration": "30s",
+    "queue_depth": 256,
+    "input_args": []
+  },
+
+  "streams": [
+    {
+      "name": "example-mp3",
+      "url": "http://example.com:8000/stream.mp3"
+    },
+    {
+      "name": "example-aac",
+      "url": "https://example.com/stream.aac",
+      "detectors": ["stall"]
+    }
+  ]
+}
